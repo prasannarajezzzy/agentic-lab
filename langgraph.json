@@ -1,0 +1,19 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "dependencies": ["."],
+  "graphs": {
+    "react_agent": {
+      "path": "./agentic_lab/studio.py:react_agent",
+      "description": "ReAct shop agent. Looks up orders, stock, and refunds."
+    },
+    "multi_agent": {
+      "path": "./agentic_lab/studio.py:multi_agent",
+      "description": "Supervisor with orders, catalog, and billing specialists."
+    },
+    "skill_agent": {
+      "path": "./agentic_lab/studio.py:skill_agent",
+      "description": "Loads SKILL.md on demand, then follows that skill."
+    }
+  },
+  "env": ".env"
+}
