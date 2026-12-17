@@ -1,6 +1,6 @@
 # Agentic lab
 
-A small shop-support project with three LangGraph agents and a LangSmith evaluation. Each agent answers the same kinds of questions — order status, stock, and refunds — with a different control pattern. The `langsmith-loop` skill runs a question set on the ReAct agent, rewrites that prompt, and repeats until every case passes. How to take skills, MCP tools, and these agents to production is in [production-guide.md](production-guide.md).
+A small shop-support project with three LangGraph agents and a LangSmith evaluation. Each agent answers the same kinds of questions — order status, stock, and refunds — with a different control pattern. The `langsmith-loop` skill runs a question set on the ReAct agent, rewrites that prompt, and repeats until every case passes. How to take skills, MCP tools, and these agents to production is in [production-guide.md](doc/production-guide.md).
 
 | Agent | What it does |
 | --- | --- |
@@ -144,7 +144,7 @@ Set `AGENTIC_LAB_OFFLINE=1` to force the scripted model even when `model_name` i
 
 ```
 agentic_lab/
-  agents.py          ReAct, supervisor, and skill agents
+  agents/            react/, multi/, and skill/, each with prompt.py, tool.py, main.py
   catalog.py         Orders, products, and refund rules
   config.py          .env loading
   evals.py           Local scores and the LangSmith experiment

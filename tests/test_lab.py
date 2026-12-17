@@ -56,6 +56,31 @@ def test_missing_order_is_explicit():
     assert "not found" in get_order.invoke({"order_id": "ORD-9999"})
 
 
+def test_shared_dataset_runs_every_agent_on_the_same_questions():
+    from agentic_lab.compare import AGENTS, COMPARE_CASES, run_comparison
+
+    rows = run_comparison()
+    assert len(rows) == len(COMPARE_CASES) * len(AGENTS)
+
+    def cell(name: str, agent: str) -> dict:
+        return next(row for row in rows if row["name"] == name and row["agent"] == agent)
+
+    for agent in ("react", "multi"):
+        assert all(cell(case["name"], agent)["passed"] for case in COMPARE_CASES)
+
+    assert cell("order-status", "skill")["passed"]
+    assert "ORDER-STATUS-2026" in cell("order-status", "skill")["cited"]
+    assert cell("order-status", "react")["cited"] == []
+    assert cell("missing-order", "skill")["passed"]
+    assert cell("refund-delivered", "skill")["passed"]
+    assert "REFUND-RULES-2026" in cell("refund-delivered", "skill")["cited"]
+    assert cell("refund-processing", "skill")["passed"]
+    assert cell("arithmetic", "skill")["passed"]
+    assert cell("arithmetic", "skill")["tools"] == []
+    assert cell("hub-stock", "skill")["passed"] is False
+    assert cell("keyboard-and-order", "skill")["passed"] is False
+
+
 def test_local_evaluation_passes_every_case():
     os.environ["LANGSMITH_TRACING"] = "false"
     rows = run_local()

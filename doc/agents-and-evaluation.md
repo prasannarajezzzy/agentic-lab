@@ -33,7 +33,7 @@ Leave `model_name` empty, or set `AGENTIC_LAB_OFFLINE=1`, to use the scripted mo
 
 ## The three agents
 
-Defined in `agentic_lab/agents.py`. Studio loads them from `langgraph.json` as `react_agent`, `multi_agent`, and `skill_agent`.
+Each agent has its own folder under `agentic_lab/agents/`: `react/`, `multi/`, and `skill/`, with `prompt.py`, `tool.py`, and `main.py`. Studio loads them from `langgraph.json` as `react_agent`, `multi_agent`, and `skill_agent`.
 
 ### ReAct
 

@@ -8,7 +8,7 @@ The lab already splits the work the way a production system should:
 | --- | --- | --- |
 | Skill | Procedure and policy the model must follow | `skills/*/SKILL.md` |
 | Tool | A deterministic action against data or another system | `agentic_lab/tools.py` |
-| Agent | The loop that decides what to load and what to call | `agentic_lab/agents.py` |
+| Agent | The loop that decides what to load and what to call | `agentic_lab/agents/` |
 
 A skill does not look up an order. A tool does not contain the refund policy. An agent does not invent either one.
 
@@ -390,7 +390,7 @@ Order of work:
 | Descriptions only in the prompt, body on demand | `agentic_lab/skills_loader.py` |
 | Skill file reads jailed to the skill directory | `read_skill_resource` |
 | Tools return not-found instead of guessing | `agentic_lab/tools.py` |
-| Three control patterns over one catalog | `agentic_lab/agents.py` |
+| Three control patterns over one catalog | `agentic_lab/agents/` |
 | Phrase, exact tool, and trajectory checks | `agentic_lab/evals.py` |
 | Prompt loop that stops when cases pass | `skills/langsmith-loop/` |
 | Graphs named for Studio | `langgraph.json` |
